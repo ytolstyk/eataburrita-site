@@ -5,6 +5,8 @@ import { Privacy } from "./Privacy";
 import { Eula } from "./Eula";
 import { TalismanPrivacy } from "./TalismanPrivacy";
 import { TalismanEula } from "./TalismanEula";
+import { BlindDuelPrivacy } from "./BlindDuelPrivacy";
+import { BlindDuelEula } from "./BlindDuelEula";
 import { Page } from "./styles";
 
 export function App() {
@@ -21,6 +23,8 @@ export function App() {
             element={<TalismanPrivacy />}
           />
           <Route path="/talisman-tracker/eula" element={<TalismanEula />} />
+          <Route path="/blind-duel/privacy" element={<BlindDuelPrivacy />} />
+          <Route path="/blind-duel/eula" element={<BlindDuelEula />} />
         </Routes>
       </Page>
     </BrowserRouter>
