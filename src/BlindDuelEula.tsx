@@ -40,7 +40,13 @@ export function BlindDuelEula() {
         person, in a safe, open physical space of their choosing. The Service
         Provider is not responsible for the physical environment in which you
         choose to play, and you are solely responsible for ensuring the space
-        is safe for movement.
+        is safe for movement. If the connection between the two devices
+        briefly drops mid-match, the Application will attempt to
+        automatically reconnect for a short window before ending the session.
+        After a match, players may optionally watch a local replay of that
+        match on the device that recorded it; this replay is not shared or
+        transmitted anywhere and is not available to the opposing player's
+        device.
       </p>
       <br />
       <p>
@@ -166,7 +172,7 @@ export function BlindDuelEula() {
         by posting the new Terms and Conditions on this page.
       </p>
       <br />
-      <p>These terms and conditions are effective as of 2026-07-21</p>
+      <p>These terms and conditions are effective as of 2026-08-19</p>
       <br />
       <strong>Contact Us</strong>
       <p>

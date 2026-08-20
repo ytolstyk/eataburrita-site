@@ -19,7 +19,11 @@ export function BlindDuelPrivacy() {
         ever sent to the Service Provider or stored on any remote server. All
         information described below is either kept entirely on your device or
         transmitted directly, peer-to-peer, to the other player's device for
-        the duration of a single game session only.
+        the duration of a single game session only. If the peer-to-peer
+        connection between the two devices briefly drops during a match, the
+        Application will automatically attempt to reconnect for a short
+        window before ending the session; this does not change what
+        information is collected or how it is used.
       </p>
       <br />
       <strong>Information Collection and Use</strong>
@@ -46,6 +50,16 @@ export function BlindDuelPrivacy() {
           <strong>QR code / session code</strong> — a randomly generated code
           used only to pair two devices for a single session. It is not
           linked to any personal identity.
+        </li>
+        <li>
+          <strong>Match event data</strong> — hits, health changes, dodges,
+          and weapon pickups are exchanged directly between the two connected
+          devices as they happen during a match, the same way compass/step
+          data is. If you choose to watch the optional post-match replay, this
+          same event data is held briefly in your device's memory (never
+          written to disk) so the replay can be played back; it is cleared
+          automatically when you leave the replay screen, start another
+          match, or close the app.
         </li>
       </ul>
       <p>
@@ -125,9 +139,12 @@ export function BlindDuelPrivacy() {
       <br />
       <strong>Data Retention Policy</strong>
       <p>
-        The Application does not retain any gameplay data after a session
-        ends. There is nothing to delete, export, or reset, because nothing
-        is stored beyond the lifetime of the app process.
+        The Application does not write any gameplay data to persistent
+        storage. The optional post-match replay is held only in memory for as
+        long as you remain on the replay screen, and is cleared as soon as you
+        start another match or close the app. There is nothing to delete,
+        export, or reset, because nothing survives beyond the lifetime of the
+        app process.
       </p>
       <br />
       <strong>Children</strong>
@@ -163,7 +180,7 @@ export function BlindDuelPrivacy() {
         continued use is deemed approval of all changes.
       </p>
       <br />
-      <p>This privacy policy is effective as of 2026-07-21</p>
+      <p>This privacy policy is effective as of 2026-08-19</p>
       <br />
       <strong>Your Consent</strong>
       <p>
