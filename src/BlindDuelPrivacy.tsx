@@ -35,16 +35,29 @@ export function BlindDuelPrivacy() {
       <ul>
         <li>
           <strong>Display name</strong> — the name you enter before hosting or
-          joining a game is sent to the other player's device so it can be
-          shown on their screen. It is not stored beyond the current session.
+          joining a game is saved on your device so it can be pre-filled next
+          time, and is sent to the other player's device so it can be shown on
+          their screen. The other device does not keep it after the session.
+        </li>
+        <li>
+          <strong>Avatar choice</strong> — which of the built-in cartoon
+          avatars you picked is saved on your device and sent to the other
+          player's device so it can be shown next to your name. The other
+          device does not keep it after the session.
+        </li>
+        <li>
+          <strong>Appearance and feedback settings</strong> — dark mode, color
+          scheme, trail and particle themes, and sound, haptic and screen
+          shake levels are saved only on your device and are not sent to
+          anyone.
         </li>
         <li>
           <strong>Compass heading and step-detector data</strong> — used to
           estimate your phone's orientation and movement so the game can
           approximate the other player's rough direction. This data is
           exchanged directly between the two connected devices roughly ten
-          times per second while a match is active and is discarded when the
-          match ends.
+          times per second while a match is active. It is kept in memory only,
+          as part of the post-match replay described below.
         </li>
         <li>
           <strong>QR code / session code</strong> — a randomly generated code
@@ -55,16 +68,16 @@ export function BlindDuelPrivacy() {
           <strong>Match event data</strong> — hits, health changes, dodges,
           and weapon pickups are exchanged directly between the two connected
           devices as they happen during a match, the same way compass/step
-          data is. If you choose to watch the optional post-match replay, this
-          same event data is held briefly in your device's memory (never
-          written to disk) so the replay can be played back; it is cleared
-          automatically when you leave the replay screen, start another
-          match, or close the app.
+          data is. Each match's compass, step and event data is recorded in
+          your device's memory (never written to disk) so you can watch an
+          optional post-match replay; it is discarded when your next match
+          starts or the app process ends.
         </li>
       </ul>
       <p>
-        No account creation, login, or persistent player profile exists in
-        the Application. No gameplay data survives after you close the app.
+        No account creation or login exists in the Application. Apart from the
+        locally saved name, avatar and settings described above, no gameplay
+        data survives after you close the app.
       </p>
       <br />
       <strong>Permissions</strong>
@@ -139,12 +152,14 @@ export function BlindDuelPrivacy() {
       <br />
       <strong>Data Retention Policy</strong>
       <p>
-        The Application does not write any gameplay data to persistent
-        storage. The optional post-match replay is held only in memory for as
-        long as you remain on the replay screen, and is cleared as soon as you
-        start another match or close the app. There is nothing to delete,
-        export, or reset, because nothing survives beyond the lifetime of the
-        app process.
+        The only information the Application writes to persistent storage is
+        your display name, avatar choice and settings. It stays on your device
+        until you change it, clear the Application's storage in system
+        settings, or uninstall the Application (your device's own backup
+        feature, if enabled, may include it). Match data is never written to
+        disk: the recording behind the optional post-match replay is held
+        only in memory and is discarded when your next match starts or the
+        app process ends.
       </p>
       <br />
       <strong>Children</strong>
@@ -180,7 +195,7 @@ export function BlindDuelPrivacy() {
         continued use is deemed approval of all changes.
       </p>
       <br />
-      <p>This privacy policy is effective as of 2026-08-19</p>
+      <p>This privacy policy is effective as of 2026-12-05</p>
       <br />
       <strong>Your Consent</strong>
       <p>

@@ -51,8 +51,9 @@ export function BlindDuelEula() {
       <br />
       <p>
         The Application stores only the minimal data described in the Privacy
-        Policy in order to provide the Service, and that data is not retained
-        beyond the current game session. It is your responsibility to
+        Policy in order to provide the Service. Your display name, avatar
+        choice and settings are saved on your device; match data is not saved
+        to disk. It is your responsibility to
         maintain the security of your phone and access to the Application.
         The Service Provider strongly advises against jailbreaking or rooting
         your phone, which involves removing software restrictions and
@@ -172,7 +173,7 @@ export function BlindDuelEula() {
         by posting the new Terms and Conditions on this page.
       </p>
       <br />
-      <p>These terms and conditions are effective as of 2026-08-19</p>
+      <p>These terms and conditions are effective as of 2026-12-05</p>
       <br />
       <strong>Contact Us</strong>
       <p>
