@@ -1,46 +1,47 @@
-# Getting Started with Create React App
+# eataburrita-site
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The website at [www.eataburrita.com](https://www.eataburrita.com): marketing, Privacy Policy and EULA pages for Android apps. The apps themselves live in their own repos.
 
-## Available Scripts
+## Apps and pages
 
-In the project directory, you can run:
+| App | App repo | Live pages |
+|-----|----------|------------|
+| **Eat-a-Burrita** | [eataburrita-native](https://github.com/ytolstyk/eataburrita-native) (`~/AndroidStudioProjects/EataBurrita2`) | [Home](https://www.eataburrita.com/) · [Privacy](https://www.eataburrita.com/privacy) · [EULA](https://www.eataburrita.com/eula) · [Google Play](https://play.google.com/store/apps/details?id=com.tolstykh.eatABurrita) |
+| **BlindDuel** | [blind-duel](https://github.com/ytolstyk/blind-duel) (`~/AndroidStudioProjects/BlindDuel`) | [Privacy](https://www.eataburrita.com/blind-duel/privacy) · [EULA](https://www.eataburrita.com/blind-duel/eula) |
+| **Leyla's Talisman Tracker** | — | [Privacy](https://www.eataburrita.com/talisman-tracker/privacy) · [EULA](https://www.eataburrita.com/talisman-tracker/eula) |
 
-### `npm start`
+These URLs may be linked from store listings and released apps, so keep them stable.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## How it gets updated
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Changes usually come from agents working in the app repos: when an app changes its permissions, data handling or third-party services, its agent updates that app's legal pages here. The rules for doing that are in [CLAUDE.md](CLAUDE.md).
 
-### `npm test`
+## Development
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 18, TypeScript, React Router and styled-components, built with Create React App.
 
-### `npm run build`
+```bash
+npm install
+npm start              # http://localhost:3000
+CI=true npm run build  # production build into build/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Layout
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+  App.tsx              routes
+  Navbar.tsx           top navigation (Eat-a-Burrita links)
+  Home.tsx             Eat-a-Burrita landing page
+  BurritoTimer.tsx     demo timer on the landing page
+  helpers/timer.ts     timer formatting
+  Privacy.tsx, Eula.tsx                      Eat-a-Burrita legal
+  BlindDuelPrivacy.tsx, BlindDuelEula.tsx    BlindDuel legal
+  TalismanPrivacy.tsx, TalismanEula.tsx      Talisman Tracker legal
+  styles.tsx, media.ts shared styled components and breakpoints
+public/                icons, manifest, HTML shell
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Deployment
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Pushing `master` publishes the site (S3 + CloudFront). The deploy pipeline is configured outside this repo.

@@ -57,36 +57,38 @@ export function Eula() {
       <ul>
         <li>
           <strong>Location (precise, approximate, and background)</strong> —
-          used to tag burrito entries with a location, find nearby Mexican
-          restaurants via Google Maps and Places, determine your local recipe
-          region, and monitor geofences around your favorite burrito spots when
-          geofence notifications are enabled. Background location access is only
-          used for geofence monitoring and can be disabled in the App's Settings
-          or your device's system settings at any time.
+          used to tag burrito entries with a location, find nearby restaurants
+          via Google Maps and Places, determine your local recipe region, and
+          send optional nearby spot alerts. If you turn on nearby spot alerts,
+          location data is used to detect when you are near your favorite burrito
+          spots even when the Application is closed or not in use. You can turn
+          this off in the App's Settings or your device's system settings at any
+          time.
         </li>
         <li>
-          <strong>Camera</strong> — used to photograph food for burrito
-          classification (powered by the Google Gemini API) and to attach photos
-          to your burrito log entries. When the scanner is used, a compressed
-          version of your photo is transmitted to Google's Gemini API for
-          analysis. Photos attached to log entries are stored locally on your
-          device only.
+          <strong>Camera</strong> — used by the burrito scanner and menu scanner
+          (powered by the Google Gemini API) and to attach photos to your burrito
+          log entries. When a scanner is used, reduced-size copies of your images
+          are sent to Google's Gemini API for analysis. Photos attached to log
+          entries are stored on your device and may be included in Android
+          backups.
         </li>
         <li>
           <strong>Notifications</strong> — used to send optional local
-          reminders, streak milestones, geofence alerts, and weekly recap
+          reminders, streak milestones, nearby spot alerts, and weekly recap
           digests. Each notification type can be enabled or disabled
           independently in the App's Settings screen.
         </li>
         <li>
-          <strong>Boot completed (system event)</strong> — used to re-register
-          geofences after your device restarts, so geofence notifications
-          continue to work as expected.
+          <strong>Boot completed (system event)</strong> — used to restore nearby
+          spot alerts after your device restarts.
         </li>
         <li>
-          <strong>Internet</strong> — required for Google Maps display and the
-          Places API restaurant search. The Application does not transmit your
-          personal burrito log data over the internet.
+          <strong>Internet</strong> — required for the map, restaurant search and
+          the scanners. The Application does not send your burrito log to the
+          Service Provider. See the{" "}
+          <a href="/privacy">Privacy Policy</a> for details of what leaves your
+          device.
         </li>
       </ul>
       <p>
@@ -133,17 +135,16 @@ export function Eula() {
       </p>
       <ul>
         <li>
-          Google Maps SDK and Google Places API — for map display and nearby
-          restaurant search
+          Google Maps SDK and Google Places API — for map display and restaurant
+          search
         </li>
         <li>
-          Google Gemini API — for cloud-based burrito image classification;
-          a compressed photo is transmitted to Google's servers when the scanner
-          is used
+          Google Gemini API — for cloud-based image analysis; reduced-size copies
+          of your images are sent to Google's servers when the burrito scanner or
+          menu scanner is used. Results are automated and may be wrong
         </li>
         <li>
-          Google Play Services — for location, geofencing, and background
-          scheduling via WorkManager
+          Google Play services — for location and nearby spot detection
         </li>
       </ul>
       <p>
@@ -179,7 +180,7 @@ export function Eula() {
         the new Terms and Conditions on this page.
       </p>
       <br />
-      <p>These terms and conditions are effective as of 2026-06-08</p>
+      <p>These terms and conditions are effective as of 2026-12-05</p>
       <br />
       <strong>Contact Us</strong>
       <p>

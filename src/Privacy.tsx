@@ -3,7 +3,7 @@ import { BoringContainer } from "./styles";
 export function Privacy() {
   return (
     <BoringContainer>
-      <strong>Privacy Policy</strong>
+      <strong>Eat-a-Burrita Privacy Policy</strong>
       <p>
         This privacy policy applies to the Eat-a-Burrita app (hereby referred to
         as "Application") for mobile devices that was created by Yuriy Tolstykh
@@ -13,74 +13,122 @@ export function Privacy() {
       <br />
       <strong>Information Collection and Use</strong>
       <p>
-        The Application collects and stores the following information locally on
-        your device to provide its core functionality:
+        The Application stores the following information on your device to
+        provide its features:
       </p>
       <ul>
         <li>
-          <strong>Burrito log entries</strong> — timestamp, GPS coordinates,
-          location name, and calorie estimate for each entry you record
+          <strong>Burrito log entries</strong> — the time of each entry and, if
+          you add them, a location name, GPS coordinates, a calorie estimate and
+          a photo
         </li>
         <li>
-          <strong>App preferences</strong> — dark mode setting, notification
-          toggles, and ingredient checkbox state, stored via Android DataStore
+          <strong>Restaurant notes and menu scans</strong> — your ratings, notes
+          and map visibility choices for restaurants, and the restaurant name
+          and menu items from menus you scan and save
         </li>
         <li>
-          <strong>Device location</strong> — precise GPS coordinates (via
-          ACCESS_FINE_LOCATION) and approximate location (via
-          ACCESS_COARSE_LOCATION), collected when you log a burrito, search for
-          nearby restaurants, or when geofence monitoring is active
+          <strong>App preferences and history</strong> — settings such as dark
+          mode and notification toggles, ingredient checkboxes, unlocked
+          achievements, and which spot a nearby alert was last sent for and when
         </li>
       </ul>
       <p>
-        All burrito log data and preferences are stored locally on your device
-        using a Room database and Android DataStore. This data is never
-        transmitted to the Service Provider's servers.
+        The Service Provider does not operate a server that receives your burrito
+        log, notes, photos or location. Some information does leave your device,
+        as described below.
+      </p>
+      <p>
+        <strong>Android backup and device transfer.</strong> If backup is turned
+        on in your device settings, Android may copy the Application's data,
+        which can include your burrito log, locations, photos and preferences,
+        to your Google account or to a new device. The Service Provider cannot
+        access those copies. You can manage them in your device and Google
+        account settings.
       </p>
       <br />
       <strong>Location Data</strong>
       <p>
-        The Application requests the following location permissions and uses them
-        as described:
+        <strong>
+          Eat-a-Burrita collects location data to enable nearby spot alerts, even
+          when the app is closed or not in use.
+        </strong>{" "}
+        Nearby spot alerts are optional and off unless you turn them on.
       </p>
+      <p>The Application requests the following location permissions:</p>
       <ul>
         <li>
-          <strong>Precise location (ACCESS_FINE_LOCATION)</strong> — used to
-          tag the GPS coordinates of a burrito entry when you choose to record a
-          location, and to determine your country code for the local recipe
-          recommendation feature.
-        </li>
-        <li>
-          <strong>Approximate location (ACCESS_COARSE_LOCATION)</strong> — used
-          as a fallback for nearby restaurant searches when precise location is
-          unavailable.
+          <strong>
+            Precise and approximate location (ACCESS_FINE_LOCATION and
+            ACCESS_COARSE_LOCATION)
+          </strong>{" "}
+          — used to find restaurants near you on the map and when you log a
+          burrito, to tag an entry with a location if you choose one, and to
+          determine your country for the local recipe recommendation. The home
+          and map screens receive location updates only while they are on screen.
         </li>
         <li>
           <strong>Background location (ACCESS_BACKGROUND_LOCATION)</strong> —
-          used exclusively for geofence monitoring. When enabled, the
-          Application registers geofences around your top burrito locations and
-          sends a local notification when you enter one. This permission is
-          optional and only active if you have geofence notifications turned on
-          in Settings.
+          used for nearby spot alerts: detecting when you come within 300 meters
+          of one of your three most visited burrito spots, and sending you a
+          notification. The coordinates of those spots are registered with Google
+          Play services, which performs the detection on the Application's
+          behalf. The Application does not upload your background location to the
+          Service Provider. Before asking for this permission, the Application
+          explains how it is used, and the feature works only if you choose
+          "Allow all the time". You can turn alerts off in the App's Settings or
+          revoke the permission in your device's system settings at any time.
         </li>
       </ul>
       <p>
-        Location data is transmitted to Google Maps and Google Places APIs
-        solely to display a map and search for nearby Mexican restaurants. The
-        Service Provider does not retain or have access to this data. See
-        Google's privacy policy for details on how Google handles location data.
+        Location is sent to Google in the following cases: to display the map and
+        search for nearby restaurants (Google Maps and Google Places), and to
+        look up your country when you open recipes (your device's geocoding
+        service). Text you type into a restaurant search field is sent to Google
+        Places. The Service Provider does not receive this information.
       </p>
       <br />
       <strong>Camera and Photos</strong>
       <p>
-        The Application requests camera access (CAMERA permission) to allow you
-        to photograph food for the burrito classifier feature and to attach
-        photos to your burrito log entries (photo gallery). When you use the
-        burrito scanner, the photo is compressed and transmitted to the Google
-        Gemini API for cloud-based image analysis. This data is subject to
-        Google's privacy policy and terms of service. Photos you add to your
-        log are stored locally on your device and are not transmitted by the
-        Service Provider.
+        The Application requests camera access (CAMERA permission), and lets you
+        pick existing images, for the following features:
+      </p>
+      <ul>
+        <li>
+          <strong>Burrito scanner</strong> — a reduced-size copy of your photo is
+          sent to the Google Gemini API to judge whether it shows a burrito.
+        </li>
+        <li>
+          <strong>Menu scanner</strong> — reduced-size copies of your menu photos
+          are sent to the Google Gemini API to find the burritos listed on them.
+          The results can be saved on your device.
+        </li>
+        <li>
+          <strong>Photos on log entries</strong> — copies of photos you attach to
+          your log are stored on your device. The Service Provider does not
+          receive them. They may be included in Android backups, as described
+          above.
+        </li>
+      </ul>
+      <p>
+        Images sent to the Gemini API are handled by Google under the{" "}
+        <a
+          href="https://ai.google.dev/gemini-api/terms"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Gemini API Additional Terms of Service
+        </a>{" "}
+        and Google's Privacy Policy. Avoid scanning images that contain people or
+        sensitive information.
+      </p>
+      <br />
+      <strong>Sharing and Support</strong>
+      <p>
+        When you use a share button, the text or image you share goes to the app
+        you select. If you send a bug report, your email app opens a message that
+        includes the app version, and the Service Provider receives your email
+        address and whatever you choose to send.
       </p>
       <br />
       <strong>Notifications</strong>
@@ -99,15 +147,20 @@ export function Privacy() {
           day streak (7, 14, 30, or 50 days).
         </li>
         <li>
-          <strong>Geofence alerts</strong> — sent when your device enters a
-          geofence around one of your top burrito locations (requires background
-          location permission).
+          <strong>Nearby spot alerts</strong> — sent when you come near one of
+          your top burrito spots (requires background location permission).
         </li>
         <li>
-          <strong>Weekly recap</strong> — a Monday morning summary of your
+          <strong>Weekly recap</strong> — a Monday summary of your
           burrito activity from the prior week.
         </li>
       </ul>
+      <p>
+        Reminders, nearby spot alerts and the weekly recap are only sent around
+        breakfast (7–10 am), lunch (11:30 am–2 pm) and dinner (5–8 pm) in your
+        device's local time. A nearby spot alert that would fall outside those
+        times is not sent.
+      </p>
       <p>
         All notifications are generated and delivered locally by the
         Application. No notification content or delivery data is transmitted to
@@ -116,50 +169,46 @@ export function Privacy() {
       <br />
       <strong>Background Processing</strong>
       <p>
-        The Application uses Android WorkManager to run a background check every
-        12 hours to determine whether a reminder, streak milestone, or weekly
-        recap notification should be sent. The Application also registers a boot
-        receiver (RECEIVE_BOOT_COMPLETED) to re-register geofences after your
-        device restarts. No data is transmitted during these background
-        operations.
+        The Application uses Android WorkManager to check periodically whether a
+        reminder, streak milestone or weekly recap should be sent. If nearby spot
+        alerts are on, it also refreshes the monitored spots when you open the
+        app, when your top spots change, and after your device restarts
+        (RECEIVE_BOOT_COMPLETED) or the app is updated. Home screen widgets you
+        add display statistics from your log.
       </p>
       <br />
       <strong>Third Party Access</strong>
       <p>
-        The Application uses the following third-party services that may receive
-        limited data:
+        The Application uses the following third-party services. Google's
+        software included in the Application may also collect technical
+        information, such as device and diagnostic data, as described in{" "}
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google's Privacy Policy
+        </a>
+        .
       </p>
       <ul>
         <li>
-          <strong>Google Maps SDK &amp; Places API</strong> — receives your
-          location to display a map and search for nearby Mexican restaurants.
-          Subject to{" "}
-          <a
-            href="https://policies.google.com/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google's Privacy Policy
-          </a>
-          .
+          <strong>Google Maps SDK &amp; Places API</strong> — receive your
+          location and restaurant search text to display the map and find
+          restaurants.
         </li>
         <li>
-          <strong>Google Gemini API</strong> — receives a compressed copy of
-          your photo when you use the burrito scanner feature, to perform
-          cloud-based image analysis. Subject to{" "}
-          <a
-            href="https://policies.google.com/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google's Privacy Policy
-          </a>
-          .
+          <strong>Google Gemini API</strong> — receives reduced-size copies of
+          images you submit to the burrito scanner or menu scanner.
         </li>
         <li>
-          <strong>Google Play Services &amp; WorkManager</strong> — used for
-          geofencing, location, and background scheduling. Subject to Google's
-          Privacy Policy.
+          <strong>Google Play services</strong> — provide device location and
+          detect when you are near a monitored spot.
+        </li>
+        <li>
+          <strong>Android geocoding and backup services</strong> — convert your
+          location to a country for recipes, and back up app data if you have
+          backup turned on.
         </li>
       </ul>
       <p>
@@ -181,19 +230,24 @@ export function Privacy() {
           at any time.
         </li>
         <li>
-          You can stop all collection of information by uninstalling the
+          You can stop all further collection of information by uninstalling the
           Application using the standard uninstall process available on your
           device or via the app marketplace.
         </li>
       </ul>
       <br />
-      <strong>Data Retention Policy</strong>
+      <strong>Data Retention and Deletion</strong>
       <p>
-        All data (burrito log entries, preferences) is stored locally on your
-        device and remains under your control. You can delete individual entries
-        or reset all data from the Settings screen. Uninstalling the Application
-        removes all locally stored data. If you have questions about data
-        deletion, contact the Service Provider at eataburrita@gmail.com.
+        Your data stays on your device until you delete it. You can delete
+        individual burrito entries, or use "Reset All Stats" in Settings to
+        delete all entries. You can delete log photos from the Memories screen
+        and restaurant notes individually. Deleting or resetting entries does not
+        remove saved restaurant notes, saved menu scans or stored copies of
+        photos. To remove all of the Application's data from your device, clear
+        the app's storage in your device settings or uninstall the Application.
+        Backup copies held in your Google account are managed through your Google
+        account and device settings. If you have questions about data deletion,
+        contact the Service Provider at eataburrita@gmail.com.
       </p>
       <br />
       <strong>Children</strong>
@@ -213,9 +267,9 @@ export function Privacy() {
       <strong>Security</strong>
       <p>
         The Service Provider is concerned about safeguarding the confidentiality
-        of your information. Since all data is stored locally on your device,
-        the security of your data depends in part on the security of your
-        device. The Service Provider recommends using device-level security
+        of your information. Since your data is kept on your device, and in any
+        backups you enable, its security depends in part on the security of your
+        device and Google account. The Service Provider recommends using device-level security
         features such as screen locks and keeping your operating system updated.
       </p>
       <br />
@@ -228,7 +282,7 @@ export function Privacy() {
         is deemed approval of all changes.
       </p>
       <br />
-      <p>This privacy policy is effective as of 2026-06-08</p>
+      <p>This privacy policy is effective as of 2026-12-07</p>
       <br />
       <strong>Your Consent</strong>
       <p>
